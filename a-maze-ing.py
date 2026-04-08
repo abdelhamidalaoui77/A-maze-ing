@@ -23,9 +23,12 @@ def run(config_path: str):
         seed = config["SEED"]
         output_file = config["OUTPUT_FILE"]
 
-        gen = MazeGenerator(width, height, entry, exit_, perfect, seed)
+        # 🔥 IMPORTANT: if seed is None → true randomness each run
+        current_seed = seed if seed is not None else random.randint(0, 10**9)
+
+        gen = MazeGenerator(width, height, entry, exit_, perfect, current_seed)
         gen.generate()
-        # gen.write_to_file(output_file)  # ✅ FIX
+        gen.write_to_file(output_file)  # ✅ REQUIRED
 
         color_index = 0
         show_path = True
@@ -43,21 +46,18 @@ def run(config_path: str):
             print("5. Toggle 42 pattern")
             print("6. Quit")
 
-            sys.stdout.write("choice: ")
-            sys.stdout.flush()
-            c = input("").upper()
+            c = input("choice: ").strip()
 
             if c == "1":
+                # 🔥 Correct regeneration logic
                 if seed is None:
-                    new_seed = None
+                    current_seed = random.randint(0, 10**9)
                 else:
-                    new_seed = random.randint(0, 10**9)
+                    current_seed = random.randint(0, 10**9)
 
-                seed = new_seed  # ✅ FIX (state update)
-
-                gen = MazeGenerator(width, height, entry, exit_, perfect, seed)
+                gen = MazeGenerator(width, height, entry, exit_, perfect, current_seed)
                 gen.generate()
-                # gen.write_to_file(output_file)  # ✅ FIX
+                gen.write_to_file(output_file)  # ✅ REQUIRED
 
             elif c == "2":
                 color_index = (color_index + 1) % len(COLORS)
@@ -73,17 +73,21 @@ def run(config_path: str):
 
             elif c == "6":
                 break
+
+            else:
+                print("Invalid choice.")
+
+    except (ValueError, FileNotFoundError, PermissionError) as e:
+        print(f"\nConfiguration/Error: {e}")
     except KeyboardInterrupt:
-        print("\nnice try didy ser t9awed:")
+        print("\nInterrupted.")
     except EOFError:
-        print("\nnice try didy ser t9awed:")
-    except BaseException as e:
-        print(f"\nError found type: {e}")
+        print("\nInput closed.")
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         print("Usage: python3 main.py <config_file>")
-        exit(1)
+        sys.exit(1)
 
     run(sys.argv[1])

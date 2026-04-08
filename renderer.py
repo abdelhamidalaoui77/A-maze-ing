@@ -1,17 +1,6 @@
-"""
-ASCII rendering module.
-
-Handles:
-- Maze display using box-drawing characters
-- Path visualization
-- 42 pattern visibility (visual only)
-- Smooth path animation
-"""
-
 import os
 import time
 from typing import List, Tuple, Optional
-
 
 RESET = "\033[0m"
 
@@ -38,8 +27,10 @@ def build_path_coords(gen) -> List[Tuple[int, int]]:
             dx, dy = 1, 0
         elif d == "S":
             dx, dy = 0, 1
-        else:  # W
+        elif d == "W":
             dx, dy = -1, 0
+        else:
+            continue  # defensive safety
 
         x += dx
         y += dy
@@ -52,7 +43,6 @@ def build_path_coords(gen) -> List[Tuple[int, int]]:
 # RENDERING
 # =========================
 
-
 def render(
     gen,
     path_coords: Optional[List[Tuple[int, int]]] = None,
@@ -64,8 +54,9 @@ def render(
     entry, exit_ = gen.entry, gen.exit_point
 
     path_set = set(path_coords) if path_coords else set()
-    pattern_cells = gen.get_pattern_cells()  # ✅ FIX
+    pattern_cells = gen.get_pattern_cells()
 
+    # Top border
     print(color + "╔" + RESET + (color + "═══╦" + RESET) * (w - 1) + color + "═══╗" + RESET)
 
     for y in range(h):
@@ -75,24 +66,27 @@ def render(
         for x in range(w):
             cell = grid[y][x]
 
+            # Priority: entry/exit > path > pattern > empty
             if (x, y) == entry:
                 content = "🟡 "
             elif (x, y) == exit_:
                 content = "👻 "
             elif (x, y) in path_set:
                 content = " ⬢ "
-            elif (x, y) in pattern_cells:
-                content = "⚡ " if show_pattern else "   "
+            elif show_pattern and (x, y) in pattern_cells:
+                content = "⚡ "
             else:
                 content = "   "
 
             line_cells += content
 
+            # East wall
             if cell & 2:
                 line_cells += color + "║" + RESET
             else:
                 line_cells += " "
 
+            # South wall
             if cell & 4:
                 line_walls += color + "═══" + RESET
             else:
@@ -108,6 +102,7 @@ def render(
         if y != h - 1:
             print(line_walls)
 
+    # Bottom border
     print(color + "╚" + RESET + (color + "═══╩" + RESET) * (w - 1) + color + "═══╝" + RESET)
 
 
@@ -121,16 +116,15 @@ def animate(
     show_pattern: bool = True,
     delay: float = 0.1,
 ) -> None:
-    """
-    Animate path progressively (growing path effect).
-    """
+    """Animate path progressively."""
     coords = build_path_coords(gen)
     growing: List[Tuple[int, int]] = []
+
     for step in coords:
         try:
             growing.append(step)
             clear()
-            print("PRESS CTRL+C: TO GO BACK TO MENU/ ENJOY :)\n")
+            print("PRESS CTRL+C TO RETURN TO MENU\n")
             render(gen, growing, color, show_pattern)
             time.sleep(delay)
         except KeyboardInterrupt:

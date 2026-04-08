@@ -1,0 +1,305 @@
+✅ 1. CORE OBJECTIVE (what you are building)
+You must implement:
+
+➤ A complete maze generator system
+That:
+
+Reads a config file
+
+Generates a valid maze (perfect or not)
+
+Solves it (shortest path)
+
+Saves it in a strict format
+
+Displays it visually
+
+Provides interaction
+
+Exposes reusable logic as a module
+
+------------------------------------
+
+✅ 2. GLOBAL RULES (NON-NEGOTIABLE)
+Follow these strictly or your project is invalid:
+
+Code requirements
+Python ≥ 3.10 
+
+
+Must pass:
+
+flake8
+
+mypy (no type errors)
+
+Use:
+
+Type hints everywhere
+
+Docstrings (PEP 257)
+
+Handle ALL errors gracefully (no crashes)
+
+Resource management
+Use with for files
+
+No leaks, no unhandled exceptions
+
+---------------------------------
+
+✅ 3. MAKEFILE (MANDATORY)
+You MUST implement these commands:
+
+install → install dependencies
+
+run → run project
+
+debug → run with debugger
+
+clean → remove caches
+
+lint → flake8 + mypy strict flags
+
+lint-strict (optional but recommended)
+
+------------------------------------
+
+✅ 4. PROGRAM EXECUTION (STRICT FORMAT)
+
+Your program MUST run like:
+
+python3 a_maze_ing.py config.txt
+File name must be exactly: a_maze_ing.py
+Only 1 argument: config file
+
+-----------------------------------
+✅ 5. CONFIG FILE (INPUT SYSTEM)
+Format rules:
+KEY=VALUE
+One per line
+# = comment
+Mandatory keys:
+WIDTH
+HEIGHT
+ENTRY
+EXIT
+OUTPUT_FILE
+PERFECT
+Optional:
+SEED (strongly recommended)
+Validation requirements:
+Types must be correct
+No duplicates
+Coordinates valid
+Entry ≠ Exit
+File must exist & be readable
+
+👉 Your parsing.py already does this well — good design here.
+-------------------------------------------
+⚠️ 6. MAZE GENERATION RULES (CRITICAL)
+
+This is where most people fail.
+
+You MUST guarantee:
+1. Grid structure
+Each cell has 4 walls (N, E, S, W)
+Walls must be consistent between neighbors
+
+👉 If one cell opens east, the neighbor MUST open west
+If not → invalid maze
+
+2. Valid maze properties
+Entry & Exit inside bounds
+Fully connected (no unreachable cells)
+No isolated areas
+3. Corridor constraint
+No large open spaces
+❌ Forbidden: 3x3 empty area
+✅ Allowed: 2x3 or 3x2
+4. “42” pattern (IMPORTANT)
+Must be visible using blocked cells
+If maze too small → print error
+
+👉 Your implementation:
+
+✔ Good: pattern as blocked cells
+⚠ Problem: spec says maze must remain valid
+→ You must ensure pattern does not break connectivity improperly
+5. Perfect maze mode
+
+If PERFECT=True:
+
+Exactly ONE path between entry and exit
+
+👉 DFS = correct choice ✔
+
+6. Randomness
+Must be random
+Must support seed reproducibility
+
+👉 You handled this correctly ✔
+
+-------------------------------------------
+
+✅ 7. SOLVING THE MAZE
+Must compute shortest path
+Output using:
+N E S W
+
+👉 BFS = correct ✔
+------------------------------------------------
+⚠️ 8. OUTPUT FILE FORMAT (STRICT)
+
+You MUST write:
+
+1. Maze grid
+One hex digit per cell
+Each bit = wall
+Bit	Direction
+0	North
+1	East
+2	South
+3	West
+
+Example:
+
+A (1010) → East & West walls closed
+2. Then:
+
+After empty line:
+
+ENTRY
+EXIT
+PATH
+
+Example:
+
+0,0
+19,14
+EESSWN...
+
+---------------------------
+
+⚠️ 9. VISUAL REPRESENTATION (MANDATORY)
+
+You must implement:
+
+One of:
+ASCII rendering ✅ (you chose this)
+OR MLX graphics
+Must support interaction:
+Regenerate maze
+Show/hide solution
+Change colors
+(Optional) highlight 42
+
+👉 Your main.py:
+
+✔ Good interaction menu
+⚠ BUT:
+Not using config file (major violation)
+Hardcoded values → this will fail evaluation
+
+---------------------------------------
+
+⚠️ 10. REUSABILITY REQUIREMENT (VERY IMPORTANT)
+
+You MUST:
+
+Create a reusable module:
+Class: MazeGenerator
+Separate from main
+Importable in other projects
+AND:
+Package it as:
+.whl or .tar.gz
+
+Name:
+
+mazegen-<version>
+Provide documentation:
+How to use it
+Example
+Parameters
+Access solution
+
+👉 Your generator is good structurally, but:
+
+❌ Not packaged → missing requirement
+
+------------------------------------------------
+
+⚠️ 11. README (MANDATORY CONTENT)
+
+Must include:
+
+Required sections:
+Description
+Instructions
+Resources
+Config format
+Algorithm explanation
+Why chosen
+Reusability explanation
+Team section:
+Roles
+Planning
+Improvements
+AI usage:
+Where & how used
+
+--------------------------------------------
+
+🎯 12. BONUS (OPTIONAL)
+
+You can add:
+
+Multiple algorithms (Prim, Kruskal…)
+Animation during generation
+
+-----------------------------------
+
+❌ 13. FORBIDDEN / COMMON FAILURES
+
+Avoid these:
+
+❌ Crashing program
+❌ No error handling
+❌ Inconsistent walls
+❌ Hardcoded values instead of config
+❌ No Makefile
+❌ No reusable module packaging
+❌ Not respecting output format EXACTLY
+❌ Using AI code you don’t understand
+
+------------------------------
+
+🔥 FINAL CRITICAL FEEDBACK ON YOUR CURRENT PROJECT
+
+I’ll be direct:
+
+Good:
+Generator logic (DFS + BFS) ✔
+Parsing system ✔
+Structure separation ✔
+Weak / incorrect:
+Main does NOT use config file
+→ This alone can fail the project
+Generator signature mismatch
+show_pattern exists in main but not in generator
+→ design inconsistency
+42 pattern handling is risky
+Could break connectivity rules
+No packaging (mazegen)
+→ mandatory requirement missing
+Makefile issues (you mentioned it)
+→ must strictly follow spec
+✅ WHAT YOU SHOULD DO NEXT (PRIORITY ORDER)
+Fix main.py → use config parser
+Ensure maze validity (especially pattern)
+Verify output format EXACTLY
+Add proper error handling everywhere
+Create Makefile correctly
+Package generator as mazegen-*
+Write README properly
