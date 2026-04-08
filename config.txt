@@ -1,0 +1,20 @@
+# =========================
+# A-MAZE-ING CONFIG FILE
+# =========================
+
+# Maze dimensions (10–30 recommended)
+WIDTH=19
+HEIGHT=20
+
+# Entry and Exit (format: x,y)
+ENTRY=0,0
+EXIT=18,19
+
+# Perfect maze (True / False)
+PERFECT=True
+
+# Seed for reproducibility (None for random)
+SEED=42
+
+# Output file
+OUTPUT_FILE=maze.txt
