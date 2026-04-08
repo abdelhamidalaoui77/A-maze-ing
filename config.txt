@@ -14,7 +14,7 @@ EXIT = 19,19
 PERFECT = True
 
 # Random seed (or None)
-SEED = 10
+SEED = None
 
 # Output file path
 OUTPUT_FILE = maze.txt
