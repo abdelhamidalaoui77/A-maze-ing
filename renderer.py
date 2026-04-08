@@ -76,13 +76,13 @@ def render(
             cell = grid[y][x]
 
             if (x, y) == entry:
-                content = " ♛ "
+                content = "🟡 "
             elif (x, y) == exit_:
-                content = " ⚑ "
+                content = "👻 "
             elif (x, y) in path_set:
                 content = " ⬢ "
             elif (x, y) in pattern_cells:
-                content = "███" if show_pattern else "   "
+                content = "⚡ " if show_pattern else "   "
             else:
                 content = "   "
 
@@ -126,9 +126,12 @@ def animate(
     """
     coords = build_path_coords(gen)
     growing: List[Tuple[int, int]] = []
-
     for step in coords:
-        growing.append(step)
-        clear()
-        render(gen, growing, color, show_pattern)
-        time.sleep(delay)
+        try:
+            growing.append(step)
+            clear()
+            print("PRESS CTRL+C: TO GO BACK TO MENU/ ENJOY :)\n")
+            render(gen, growing, color, show_pattern)
+            time.sleep(delay)
+        except KeyboardInterrupt:
+            break
