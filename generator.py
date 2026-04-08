@@ -171,5 +171,6 @@ class MazeGenerator:
                     if not visited[nr][nc]:
                         visited[nr][nc] = True
                         queue.append((nr, nc, path + [DIR_CHAR[d]]))
-
+        with open("maze.txt", "w") as file:
+            file.write()
         return []

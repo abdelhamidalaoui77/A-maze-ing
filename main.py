@@ -80,6 +80,7 @@ def run(config_path: str):
     except BaseException as e:
         print(f"\nError found type: {e}")
 
+
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         print("Usage: python3 main.py <config_file>")
