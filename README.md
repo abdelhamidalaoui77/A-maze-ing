@@ -189,8 +189,8 @@ and validated by the team.
 
 | Member   | Role                                         |
 |----------|----------------------------------------------|
-| \<login1\> | Core architecture, generator, maze data structure |
-| \<login2\> | Solver, renderer, interactive loop, tests     |
+| ybourajl | Core architecture, generator, maze data structure |
+| alamrani | Solver, renderer, interactive loop, tests     |
 
 **Planning:** We started with a simple recursive DFS, then refactored to
 iterative to avoid recursion depth errors on large mazes. The "42" pattern
